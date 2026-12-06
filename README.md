@@ -9,9 +9,46 @@
 > I'm not responsible if you get banned, lose plat or items, or anything else goes wrong.
 > Full text: [DISCLAIMER.md](DISCLAIMER.md).
 
-A Warframe helper. It shows plat prices right on the relic reward screen, and has a window for the
-rest: buying from players, managing your Warframe.Market orders, pricing rivens, and checking which
-relics are worth cracking.
+<p align="center"><img src="docs/readme/hook.gif" width="720" alt="Relic reward screen: four rewards, then a plat price appears under each one in 1.8 seconds"></p>
+
+A Warframe helper. When you open a relic you get a few seconds to pick 1 of 4 rewards, and the game
+never tells you which one is worth the most. VoidTrace puts the plat price under each reward before
+the timer runs out. It also has a window for the rest: buying from players, managing your
+Warframe.Market orders, pricing rivens, and checking which relics are worth cracking.
+
+It's free and open source, and it only reads the game's log and your screen.
+
+## Never played Warframe?
+
+Warframe is a free online game. Its premium currency is platinum (plat). You buy it with real money,
+or earn it by selling items to other players.
+
+There's no shop for that inside the game. Players list what they sell on a fan site,
+[Warframe.Market](https://warframe.market), find a seller there, message them in game, and meet up to
+trade. Prices change all day and the game never shows them, so most people keep that site open and
+look everything up by hand. VoidTrace looks them up for you.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/readme/undercut.png" alt="Your listing at 35p, one under the cheapest seller, sold right away"></td>
+<td width="50%"><img src="docs/readme/wait.png" alt="Sell form with Lowest ± set to +5, five sellers ahead of you"></td>
+</tr>
+<tr>
+<td>Buyers go to the cheapest seller first. List one plat under the cheapest and you're first in line, so it sells fast.</td>
+<td>Or sit a few spots back and earn more if you can wait. In VoidTrace you set your spot in line (Lowest ±, like -1 or +5) and it works out the price from the cheapest seller.</td>
+</tr>
+<tr>
+<td><img src="docs/readme/race.png" alt="Riven price check: 3:47 by hand against 1 second with VoidTrace"></td>
+<td><img src="docs/readme/ducats.png" alt="One prime part: 3 platinum to a player or 100 ducats to the visiting merchant"></td>
+</tr>
+<tr>
+<td>Rivens have random stats, so there's no price list. By hand you type in every stat and scroll through dozens of listings. VoidTrace reads the card off your screen in about a second.</td>
+<td>Ducats are a second currency you get by trading in spare parts. Some parts are worth little plat but a lot of ducats, and the Ducanator lists the best ones first.</td>
+</tr>
+</table>
+
+There's also your trade history, price alerts on your phone through Discord, and a list of which
+relics are worth opening.
 
 ## Install (Windows)
 
@@ -58,6 +95,13 @@ status), accent colour, self-test, log folder, the disclaimer, and Quit.
 
 ## Market
 
+<table>
+<tr>
+<td width="50%"><img src="docs/readme/buy.png" alt="Market Buy page: sellers of Primed Continuity, cheapest first, whisper copied"></td>
+<td width="50%"><img src="docs/readme/sell.png" alt="Market Sell page: top 5 sell and buy orders, and a listing set to 1 under the lowest"></td>
+</tr>
+</table>
+
 Buy: search any item, mods too (ranked stuff gets a rank picker). People in game are listed first,
 cheapest first. Troll prices stay in the list but greyed out. Click a seller to copy the whisper,
 then paste it in game chat:
@@ -92,6 +136,8 @@ Nothing gets posted on its own. The only automatic change is lowering an order a
 
 ## Rivens
 
+<p align="center"><img src="docs/readme/riven.png" width="600" alt="A Burston riven in the game's Cycle screen with the VoidTrace panel: about 299p and a grade for each stat"></p>
+
 Open a riven in Inventory > Mods > Cycle or in Item Details, then press Ctrl+Shift+R to read and
 price it.
 
@@ -118,6 +164,8 @@ Screen reading has been tested on real cards at 2560x1600, 1920x1200 and 1680x10
 other UI scales haven't been checked yet.
 
 ## Relics
+
+<p align="center"><img src="docs/readme/relics.png" width="720" alt="Relics page: unvaulted relics with plat and ducat values and their best reward"></p>
 
 - Unvaulted / Vaulted: every relic that drops right now or doesn't anymore, with its average plat at
   Intact and Radiant, its ducats, and its best reward. Click a column header to sort, click again to
