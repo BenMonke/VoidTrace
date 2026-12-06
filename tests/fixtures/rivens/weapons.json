@@ -383,6 +383,22 @@
      "thumb": "items/images/en/thumbs/akmagnus.71b5c604b03e3afd601d3d1ec5d116a3.128x128.png"
     }
    }
+  },
+  {
+   "id": "60e5b9014794450053e99964",
+   "slug": "kompressa",
+   "gameRef": "/Lotus/Weapons/Tenno/Pistols/TnYareliPistol/TnYareliPistolWeapon",
+   "group": "secondary",
+   "rivenType": "pistol",
+   "disposition": 1.15,
+   "reqMasteryRank": 8,
+   "i18n": {
+    "en": {
+     "name": "Kompressa",
+     "icon": "items/images/en/kompressa.818145317760f0094b03dbb57e622448.png",
+     "thumb": "items/images/en/thumbs/kompressa.818145317760f0094b03dbb57e622448.128x128.png"
+    }
+   }
   }
  ]
 }

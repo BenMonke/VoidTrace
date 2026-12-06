@@ -145,5 +145,20 @@
    1289
   ],
   "source": "Screenshot 2026-10-11 163957.png (Cycle screen, fits in Burston Prime; AlecaFrame overlay not stored)"
+ },
+ "kompressa_toxi-vexides_cycle_prime": {
+  "screen": [
+   2000,
+   1250
+  ],
+  "offset": [
+   846,
+   552
+  ],
+  "fits_offset": [
+   1687,
+   1012
+  ],
+  "source": "2026-12 screenshot, webp (Cycle screen, Show Ranked, fits in Kompressa Prime; MR does not read on this copy)"
  }
 }

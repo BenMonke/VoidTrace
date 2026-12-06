@@ -174,3 +174,16 @@ def test_cycle_screen_values_are_graded_for_the_weapon_they_fit(catalog):
     letters = [rivens.grade_letter(r, a.positive) for a, r in
                zip(read.draft.attrs, rivens.attr_rolls(catalog, weapon, read.draft.attrs, read.draft.rank))]
     assert letters == ["B-", "B-", "B"]  # as in Item Details and AlecaFrame; Burston's own 1.45 gave 0-10%
+
+
+@pytest.mark.skipif(find_tesseract() is None, reason="Tesseract not installed")
+def test_cycle_screen_values_for_the_riven_own_weapon_when_they_do_not_fit_the_variant(catalog):
+    # FITS IN says Kompressa Prime (0.6), but the values are Kompressa's own (1.15): at 0.6 every
+    # stat would be a roll of about 2, and the popup flagged all four as out of range.
+    read = read_riven(screen("kompressa_toxi-vexides_cycle_prime"), catalog)
+    d = read.draft
+    assert (d.weapon, d.name, d.rank) == ("kompressa", "toxi-vexides", 8)
+    assert [a.value for a in d.attrs] == [104.3, 107.6, 115.3, -77.7]
+    assert not any("outside what this riven can roll" in w for w in read.warnings)
+    assert (d.shown_for, d.shown_disposition) == ("", None)
+    assert rivens.riven_grade(catalog, rivens.grading_weapon(catalog, d), d.attrs, d.rank) is not None

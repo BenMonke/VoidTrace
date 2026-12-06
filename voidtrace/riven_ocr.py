@@ -371,21 +371,32 @@ def _read_layout(frame: np.ndarray, catalog: RivenCatalog, ui_scale: float, layo
     rank = min(8, max(0, drain - BASE_DRAIN)) if drain else 0
     polarity = _mode([r[0].draft.polarity or None for r in reads])
     weapon = catalog.by_weapon.get(title[0])
-    # On the Cycle screen the values are for the weapon the riven fits in (Burston Prime, 1.35), not
-    # the riven's own (Burston, 1.45): range checks and grades use that disposition.
-    variant = _mode([match_variant(r[0].fits_text) for r in reads if r[0].fits_text])
-    if weapon is not None and variant is not None:
-        weapon = dataclasses.replace(weapon, disposition=variant[1])
     n_buffs = sum(pos for _, pos in shape)
     has_curse = any(not pos for _, pos in shape)
     unsure: list[str] = []
 
-    def fits(slug: str, positive: bool, value: float) -> Optional[bool]:
+    def fits(slug: str, positive: bool, value: float, w: Optional[RivenWeapon] = None) -> Optional[bool]:
         """Does this value lie in the stat's possible range (roll 0.85-1.15)? None if unknown."""
-        if weapon is None:
+        w = w or weapon
+        if w is None:
             return None
-        exp = expected_value(catalog, weapon, slug, positive, n_buffs, has_curse, rank)
+        exp = expected_value(catalog, w, slug, positive, n_buffs, has_curse, rank)
         return None if not exp else 0.85 <= shown_value(catalog, slug, value) / exp <= 1.15
+
+    def n_fitting(w: RivenWeapon) -> int:
+        return sum(any(fits(slug, pos, r[0].draft.attrs[i].value, w) for r in agreeing)
+                   for i, (slug, pos) in enumerate(shape))
+
+    # On the Cycle screen the values can be for the weapon the riven fits in (Burston Prime, 1.35, not
+    # Burston's 1.45), but not always (Kompressa's own 1.15, not Kompressa Prime's 0.6): use the
+    # variant's disposition only when the values fit it at least as well as the riven's own weapon's.
+    variant = _mode([match_variant(r[0].fits_text) for r in reads if r[0].fits_text])
+    if weapon is not None and variant is not None:
+        shown = dataclasses.replace(weapon, disposition=variant[1])
+        if n_fitting(shown) >= n_fitting(weapon):
+            weapon = shown
+        else:
+            variant = None
 
     def vote(i: int, slug: str, positive: bool) -> float:
         values = [r[0].draft.attrs[i].value for r in agreeing]
